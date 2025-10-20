@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interaktives Lernmodul: Das Keim-Experiment</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px;
+            background-color: #f9f9f9;
+        }
+        h1, h2 {
+            color: #0056b3;
+            border-bottom: 2px solid #ddeeff;
+            padding-bottom: 10px;
+        }
+        .module {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.3s ease-in-out;
+        }
+        .module.hidden {
+            display: none;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        .feedback {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .feedback.correct {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .feedback.incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .feedback.info {
+            background-color: #e2e3e5;
+            color: #383d41;
+            border: 1px solid #d6d8db;
+        }
+        .options label {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .options label:hover {
+            background-color: #f0f8ff;
+        }
+        .experiment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 15px;
+        }
+        .experiment-setup {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 15px;
+        }
+        .experiment-setup h4 {
+            margin-top: 0;
+            text-align: center;
+        }
+        .conditions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .conditions-table th, .conditions-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        .conditions-table th {
+            background-color: #f2f2f2;
+        }
+        .conditions-table input[type="checkbox"] {
+            transform: scale(1.5);
+        }
+        .final-result {
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Interaktives Lernmodul: Das Keim-Experiment</h1>
+    <p>Willkommen! In diesem Modul planst du Schritt für Schritt ein Experiment, um herauszufinden, was Pflanzensamen zum Keimen benötigen. Bearbeite die Aufgaben, um das nächste Modul freizuschalten.</p>
+
+    <!-- MODUL 1: Aufgabe verstehen -->
+    <div id="modul1" class="module">
+        <h2>Schritt 1: Was ist die Aufgabe?</h2>
+        <p>Wir haben eine Vermutung: "Samen benötigen zum Keimen Wasser, Erde, Licht, Luft und Wärme."</p>
+        <p><strong>Formuliere den Arbeitsauftrag in eigenen Worten. Was ist das genaue Ziel unseres Experiments?</strong></p>
+        <div id="q1_options" class="options">
+            <label><input type="radio" name="q1" value="A"> A) Wir wollen möglichst viele Senfsamen zum Keimen bringen.</label>
+            <label><input type="radio" name="q1" value="B"> B) Wir wollen herausfinden, welche dieser Bedingungen wirklich notwendig sind und welche nicht.</label>
+            <label><input type="radio" name="q1" value="C"> C) Wir wollen beweisen, dass alle fünf Bedingungen unbedingt notwendig sind.</label>
+        </div>
+        <button onclick="checkModule1()">Prüfen</button>
+        <div id="feedback1" class="feedback" style="display:none;"></div>
+    </div>
+
+    <!-- MODUL 2: Maggies Versuch -->
+    <div id="modul2" class="module hidden">
+        <h2>Schritt 2: Maggies erster Versuch</h2>
+        <p>Maggie sät Senfsamen in einen Topf mit feuchter Erde und stellt ihn auf das Fensterbrett über der Heizung. Nach wenigen Tagen keimen die Samen.</p>
+        <p><strong>Welche der vermuteten Bedingungen sind bei Maggies Versuch erfüllt?</strong></p>
+        <div id="q2_options">
+            <label><input type="checkbox" name="q2" value="wasser"> Wasser</label>
+            <label><input type="checkbox" name="q2" value="erde"> Erde</label>
+            <label><input type="checkbox" name="q2" value="licht"> Licht</label>
+            <label><input type="checkbox" name="q2" value="luft"> Luft</label>
+            <label><input type="checkbox" name="q2" value="waerme"> Wärme</label>
+        </div>
+        <button onclick="checkModule2()">Prüfen</button>
+        <div id="feedback2" class="feedback" style="display:none;"></div>
+    </div>
+
+    <!-- MODUL 3: Selims Fehler -->
+    <div id="modul3" class="module hidden">
+        <h2>Schritt 3: Selims verbesserter Versuch</h2>
+        <p>Selim möchte es genauer wissen. Er sät Senfsamen in zwei Töpfe mit feuchter Erde. Den ersten stellt er auf die Fensterbank über die Heizung, den zweiten in den dunklen, kalten Keller.</p>
+        <div class="experiment-grid">
+            <div class="experiment-setup">
+                <h4>Topf 1: Fensterbank</h4>
+                <p>Bedingungen: Wasser, Erde, Licht, Luft, Wärme</p>
+            </div>
+            <div class="experiment-setup">
+                <h4>Topf 2: Keller</h4>
+                <p>Bedingungen: Wasser, Erde, Luft, <strong>kein Licht, keine Wärme</strong></p>
+            </div>
+        </div>
+        <p>Bei Selim keimen die Samen nur auf der Fensterbank. Trotzdem ist sein Experiment nicht eindeutig.</p>
+        <p><strong>Welchen entscheidenden Fehler hat Selim gemacht, der eine klare Schlussfolgerung verhindert?</strong></p>
+        <div id="q3_options" class="options">
+            <label><input type="radio" name="q3" value="A"> A) Er hätte einen dritten Topf ohne Wasser nehmen sollen.</label>
+            <label><input type="radio" name="q3" value="B"> B) Er hat zwei Bedingungen (Licht und Wärme) gleichzeitig verändert. Man weiß nicht, woran es lag.</label>
+            <label><input type="radio" name="q3" value="C"> C) Er hätte die Töpfe jeden Tag tauschen müssen.</label>
+        </div>
+        <button onclick="checkModule3()">Prüfen</button>
+        <div id="feedback3" class="feedback" style="display:none;"></div>
+    </div>
+
+    <!-- MODUL 4: Das richtige Vorgehen -->
+    <div id="modul4" class="module hidden">
+        <h2>Schritt 4: Richtig experimentieren – Die Variablenkontrolle</h2>
+        <p>Selims Fehler zeigt uns ein wichtiges Prinzip: <strong>In einem guten Experiment verändert man immer nur EINE Bedingung auf einmal!</strong></p>
+        <p>Man braucht immer einen "normalen" Ansatz, bei dem alles klappen sollte. Das ist die <strong>Positivkontrolle</strong>. Daran vergleicht man alle anderen Ansätze.</p>
+        <p><strong>Aufgabe: Plane ein Experiment, mit dem du NUR den Einfluss von Licht untersuchst.</strong></p>
+        <div class="experiment-grid">
+            <div class="experiment-setup">
+                <h4>Ansatz 1: Positivkontrolle</h4>
+                <p>Hier muss alles vorhanden sein, damit die Samen sicher keimen können.</p>
+            </div>
+            <div class="experiment-setup">
+                <h4>Ansatz 2: Testansatz für "Licht"</h4>
+                <p>Hier muss alles genauso sein wie bei der Kontrolle, außer der einen Bedingung, die du testen willst.</p>
+            </div>
+        </div>
+         <p>Wie sieht dein Testansatz aus?</p>
+         <div id="q4_options" class="options">
+            <label><input type="radio" name="q4" value="A"> A) Wasser, Erde, Luft, Wärme, kein Licht</label>
+            <label><input type="radio" name="q4" value="B"> B) Nur Licht, sonst nichts.</label>
+            <label><input type="radio" name="q4" value="C"> C) Kein Wasser, keine Erde, kein Licht, keine Luft, keine Wärme.</label>
+        </div>
+        <button onclick="checkModule4()">Prüfen</button>
+        <div id="feedback4" class="feedback" style="display:none;"></div>
+    </div>
+    
+    <!-- MODUL 5: Kims perfektes Experiment -->
+    <div id="modul5" class="module hidden">
+        <h2>Schritt 5: Das vollständige Experiment planen</h2>
+        <p>Jetzt bist du dran! Plane ein vollständiges Experiment mit 6 Ansätzen, um jede einzelne Bedingung zu überprüfen. Ansatz 1 ist die Positivkontrolle, bei der alle Bedingungen erfüllt sind. In den Ansätzen 2-6 lässt du jeweils nur eine Bedingung weg.</p>
+        <p><strong>Vervollständige die Tabelle. Setze die Haken so, dass der Plan stimmt. Ein Haken bedeutet "vorhanden", kein Haken bedeutet "fehlt".</strong></p>
+        <table id="experiment-table" class="conditions-table">
+            <thead>
+                <tr>
+                    <th>Ansatz</th>
+                    <th>Was wird getestet?</th>
+                    <th>Erde</th>
+                    <th>Wasser</th>
+                    <th>Licht</th>
+                    <th>Wärme</th>
+                    <th>Luft</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Positivkontrolle</td>
+                    <td><input type="checkbox" checked disabled></td>
+                    <td><input type="checkbox" checked disabled></td>
+                    <td><input type="checkbox" checked disabled></td>
+                    <td><input type="checkbox" checked disabled></td>
+                    <td><input type="checkbox" checked disabled></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Ohne Erde</td>
+                    <td><input type="checkbox" id="c2-erde"></td>
+                    <td><input type="checkbox" id="c2-wasser"></td>
+                    <td><input type="checkbox" id="c2-licht"></td>
+                    <td><input type="checkbox" id="c2-waerme"></td>
+                    <td><input type="checkbox" id="c2-luft"></td>
+                </tr>
+                 <tr>
+                    <td>3</td>
+                    <td>Ohne Wasser</td>
+                    <td><input type="checkbox" id="c3-erde"></td>
+                    <td><input type="checkbox" id="c3-wasser"></td>
+                    <td><input type="checkbox" id="c3-licht"></td>
+                    <td><input type="checkbox" id="c3-waerme"></td>
+                    <td><input type="checkbox" id="c3-luft"></td>
+                </tr>
+                 <tr>
+                    <td>4</td>
+                    <td>Ohne Licht</td>
+                    <td><input type="checkbox" id="c4-erde"></td>
+                    <td><input type="checkbox" id="c4-wasser"></td>
+                    <td><input type="checkbox" id="c4-licht"></td>
+                    <td><input type="checkbox" id="c4-waerme"></td>
+                    <td><input type="checkbox" id="c4-luft"></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Ohne Wärme</td>
+                    <td><input type="checkbox" id="c5-erde"></td>
+                    <td><input type="checkbox" id="c5-wasser"></td>
+                    <td><input type="checkbox" id="c5-licht"></td>
+                    <td><input type="checkbox" id="c5-waerme"></td>
+                    <td><input type="checkbox" id="c5-luft"></td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Ohne Luft</td>
+                    <td><input type="checkbox" id="c6-erde"></td>
+                    <td><input type="checkbox" id="c6-wasser"></td>
+                    <td><input type="checkbox" id="c6-licht"></td>
+                    <td><input type="checkbox" id="c6-waerme"></td>
+                    <td><input type="checkbox" id="c6-luft"></td>
+                </tr>
+            </tbody>
+        </table>
+        <button onclick="checkModule5()">Plan überprüfen</button>
+        <div id="feedback5" class="feedback" style="display:none;"></div>
+    </div>
+    
+    <!-- MODUL 6: Auswertung und Schlussfolgerung -->
+    <div id="modul6" class="module hidden">
+        <h2>Schritt 6: Auswertung und Schlussfolgerung</h2>
+        <p>Super, dein Plan ist perfekt! Stell dir vor, du hast das Experiment durchgeführt. Nach einer Woche siehst du folgendes Ergebnis:</p>
+        <ul>
+            <li><strong>Ansatz 1 (Kontrolle):</strong> Gekeimt!</li>
+            <li><strong>Ansatz 2 (ohne Erde):</strong> Gekeimt! (z.B. auf feuchter Watte)</li>
+            <li><strong>Ansatz 3 (ohne Wasser):</strong> Nicht gekeimt.</li>
+            <li><strong>Ansatz 4 (ohne Licht):</strong> Gekeimt! (Die Keimlinge sind aber blass und lang)</li>
+            <li><strong>Ansatz 5 (ohne Wärme):</strong> Nicht gekeimt.</li>
+            <li><strong>Ansatz 6 (ohne Luft):</strong> Nicht gekeimt. (z.B. unter Wasser oder in einer Vakuumglocke)</li>
+        </ul>
+        <p><strong>Welche Bedingungen sind nach diesem Ergebnis für die Keimung von Senfsamen UNBEDINGT notwendig?</strong></p>
+        <div id="q6_options">
+            <label><input type="checkbox" name="q6" value="erde"> Erde</label>
+            <label><input type="checkbox" name="q6" value="wasser"> Wasser</label>
+            <label><input type="checkbox" name="q6" value="licht"> Licht</label>
+            <label><input type="checkbox" name="q6" value="waerme"> Wärme</label>
+            <label><input type="checkbox" name="q6" value="luft"> Luft</label>
+        </div>
+        <button onclick="checkModule6()">Auswertung abschließen</button>
+        <div id="feedback6" class="feedback" style="display:none;"></div>
+    </div>
+
+
+    <script>
+        function showFeedback(id, message, type) {
+            const feedbackEl = document.getElementById(id);
+            feedbackEl.innerHTML = message;
+            feedbackEl.className = 'feedback ' + type;
+            feedbackEl.style.display = 'block';
+        }
+
+        function unlockNextModule(id) {
+            const moduleEl = document.getElementById(id);
+            if (moduleEl) {
+                moduleEl.classList.remove('hidden');
+                moduleEl.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function checkModule1() {
+            const answer = document.querySelector('input[name="q1"]:checked');
+            if (!answer) {
+                showFeedback('feedback1', 'Bitte wähle eine Antwort aus.', 'incorrect');
+                return;
+            }
+            if (answer.value === 'B') {
+                showFeedback('feedback1', 'Richtig! Wir wollen die Notwendigkeit jeder einzelnen Bedingung überprüfen.', 'correct');
+                unlockNextModule('modul2');
+                document.querySelector('#modul1 button').disabled = true;
+            } else {
+                showFeedback('feedback1', 'Nicht ganz. Überlege noch einmal: Geht es ums Züchten (A) oder darum, eine feste Meinung zu beweisen (C)? Oder wollen wir etwas objektiv herausfinden?', 'incorrect');
+            }
+        }
+
+        function checkModule2() {
+            const checked = document.querySelectorAll('input[name="q2"]:checked');
+            if (checked.length === 5) {
+                showFeedback('feedback2', 'Genau! Alle Bedingungen waren erfüllt. Maggie hat gezeigt, DASS die Samen unter diesen Bedingungen keimen. Sie hat aber nicht gezeigt, welche davon wirklich NOTWENDIG sind.', 'correct');
+                unlockNextModule('modul3');
+                document.querySelector('#modul2 button').disabled = true;
+            } else {
+                 showFeedback('feedback2', 'Überlege nochmal. Der Topf stand auf dem Fensterbrett (Licht), über der Heizung (Wärme), war in einem Raum (Luft), hatte feuchte Erde (Wasser, Erde).', 'incorrect');
+            }
+        }
+
+        function checkModule3() {
+            const answer = document.querySelector('input[name="q3"]:checked');
+            if (!answer) {
+                showFeedback('feedback3', 'Bitte wähle eine Antwort aus.', 'incorrect');
+                return;
+            }
+            if (answer.value === 'B') {
+                showFeedback('feedback3', 'Exakt! Weil Licht UND Wärme gleichzeitig fehlten, kann man nicht sagen, ob es an der Kälte, an der Dunkelheit oder an beidem lag. Das Ergebnis ist nicht eindeutig.', 'correct');
+                unlockNextModule('modul4');
+                document.querySelector('#modul3 button').disabled = true;
+            } else {
+                showFeedback('feedback3', 'Das ist nicht der entscheidende Fehler. Das Hauptproblem ist, dass man die Ursache für das Nicht-Keimen nicht klar benennen kann.', 'incorrect');
+            }
+        }
+
+        function checkModule4() {
+             const answer = document.querySelector('input[name="q4"]:checked');
+             if (!answer) {
+                showFeedback('feedback4', 'Bitte wähle eine Antwort aus.', 'incorrect');
+                return;
+            }
+            if (answer.value === 'A') {
+                showFeedback('feedback4', 'Perfekt! Alle Bedingungen bleiben gleich (Wasser, Erde, Luft, Wärme), nur das Licht wird weggelassen. So kann man eindeutig den Einfluss des Lichts überprüfen.', 'correct');
+                unlockNextModule('modul5');
+                document.querySelector('#modul4 button').disabled = true;
+            } else {
+                showFeedback('feedback4', 'Nicht richtig. Denk an die Regel: Alles bleibt gleich, bis auf EINE Sache. Bei deinem Vorschlag veränderst du zu viele Bedingungen auf einmal.', 'incorrect');
+            }
+        }
+        
+        function checkModule5() {
+            const correctSetups = {
+                '2': { erde: false, wasser: true, licht: true, waerme: true, luft: true },
+                '3': { erde: true, wasser: false, licht: true, waerme: true, luft: true },
+                '4': { erde: true, wasser: true, licht: false, waerme: true, luft: true },
+                '5': { erde: true, wasser: true, licht: true, waerme: false, luft: true },
+                '6': { erde: true, wasser: true, licht: true, waerme: true, luft: false }
+            };
+
+            let allCorrect = true;
+            for (const ansatz in correctSetups) {
+                for (const condition in correctSetups[ansatz]) {
+                    const checkbox = document.getElementById(`c${ansatz}-${condition}`);
+                    if (checkbox.checked !== correctSetups[ansatz][condition]) {
+                        allCorrect = false;
+                        break;
+                    }
+                }
+                if (!allCorrect) break;
+            }
+
+            if (allCorrect) {
+                showFeedback('feedback5', 'Dein Plan ist lückenlos und logisch! Jeder Testansatz isoliert genau eine Bedingung. Besser geht es nicht.', 'correct');
+                unlockNextModule('modul6');
+                document.querySelector('#modul5 button').disabled = true;
+            } else {
+                showFeedback('feedback5', 'Dein Plan ist noch nicht ganz korrekt. Überprüfe jede Zeile nochmal genau. In jeder Zeile 2-6 darf im Vergleich zur ersten Zeile nur EIN Haken fehlen.', 'incorrect');
+            }
+        }
+
+        function checkModule6() {
+            const necessary = ['wasser', 'waerme', 'luft'];
+            const checked = Array.from(document.querySelectorAll('input[name="q6"]:checked')).map(cb => cb.value);
+
+            let correct = necessary.length === checked.length && necessary.every(val => checked.includes(val));
+
+            if (correct) {
+                showFeedback('feedback6', 'Fantastisch! Das ist die richtige Schlussfolgerung. Erde und Licht sind für die Keimung nicht zwingend notwendig, aber Wasser, Wärme und Luft schon. Du hast das Experiment erfolgreich geplant und ausgewertet!', 'correct');
+                document.querySelector('#modul6 button').disabled = true;
+
+            } else {
+                showFeedback('feedback6', 'Nicht ganz. Schau dir die Ergebnisse genau an: In welchem Ansatz sind die Samen NICHT gekeimt? Die Bedingung, die in diesem Ansatz gefehlt hat, muss also notwendig sein.', 'incorrect');
+            }
+        }
+    </script>
+
+</body>
+</html>
